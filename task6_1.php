@@ -1,12 +1,10 @@
 <?php
 header('Content-Type: text/html; charset=utf-8');
 
-// Интерфейс-контракт: все домашние животные обязаны уметь играть (метод play)
 interface Pet {
     public function play();
 }
 
-// Абстрактный класс-заготовка: объект Animal создать нельзя, только его потомков
 abstract class Animal {
     public $name;
 
@@ -14,16 +12,14 @@ abstract class Animal {
         $this->name = $name;
     }
 
-    // Абстрактный метод — каждый потомок обязан написать свою реализацию голоса
+    // Каждый потомок обязан написать свою реализацию голоса
     abstract public function makeSound();
 
-    // Общий метод для всех животных: внутри вызывает makeSound() конкретного потомка (полиморфизм)
     public function introduce() {
         echo "Меня зовут {$this->name}, и я говорю: " . $this->makeSound() . "<br>";
     }
 }
 
-// Dog и Cat наследуют Animal и дополнительно реализуют интерфейс Pet
 class Dog extends Animal implements Pet {
     public function makeSound() {
         return "Гав!";
@@ -44,7 +40,6 @@ class Cat extends Animal implements Pet {
     }
 }
 
-// Корова наследует Animal, но не реализует Pet (не домашний питомец для игр)
 class Cow extends Animal {
     public function makeSound() {
         return "Му-у!";
