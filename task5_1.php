@@ -2,13 +2,11 @@
 header('Content-Type: text/html; charset=utf-8');
 
 class Fraction {
-    // Константа класса — неизменяемое значение по умолчанию, доступ через self::
     const DEFAULT_DENOMINATOR = 1;
 
     private $numerator;
     private $denominator;
 
-    // Если передан знаменатель 0 — защищаемся от деления на ноль, подставляя константу
     public function __construct($numerator, $denominator = self::DEFAULT_DENOMINATOR) {
         $this->numerator = $numerator;
         if ($denominator == 0) {
@@ -19,17 +17,17 @@ class Fraction {
         }
     }
 
-    // Магический метод: вызывается сам, когда объект выводят как строку (echo $f1)
+    // Вызывается сам, когда объект выводят как строку
     public function __toString() {
         return "{$this->numerator}/{$this->denominator}";
     }
 
-    // Перевод дроби в десятичное число с округлением до 2 знаков
+    // Перевод в десятичное число
     public function toDecimal() {
         return round($this->numerator / $this->denominator, 2);
     }
 
-    // Магический метод: перехватывает чтение private-свойств и несуществующих полей ($f1->decimal)
+    // Перехватывает чтение private-свойств и несуществующих полей
     public function __get($name) {
         if ($name === 'decimal') {
             return $this->toDecimal();
