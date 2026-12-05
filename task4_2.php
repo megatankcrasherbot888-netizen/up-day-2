@@ -1,7 +1,6 @@
 <?php
 header('Content-Type: text/html; charset=utf-8');
 
-// Класс товара из теории: хранит название и цену
 class Product {
     public $title;
     public $price;
@@ -21,22 +20,19 @@ class Product {
 }
 
 class Cart {
-    // Закрытый массив товаров внутри корзины
     private $items = [];
-    // Статическое свойство — общее для всего класса, считает сколько всего корзин создано
+    // Статическое свойство - общее для всего класса
     public static $totalCarts = 0;
 
     public function __construct() {
-        // self:: обращается к статическому свойству самого класса Cart
         self::$totalCarts++;
     }
 
-    // Типизация (Product $p) гарантирует, что в корзину нельзя положить ничего кроме объекта Product
+    // Гарантирует, что в корзину нельзя положить ничего кроме объекта Product
     public function addProduct(Product $p) {
         $this->items[] = $p;
     }
 
-    // Суммируем цены всех товаров в корзине
     public function getTotal() {
         $sum = 0;
         foreach ($this->items as $item) {
@@ -49,7 +45,7 @@ class Cart {
         return count($this->items);
     }
 
-    // Печать чека с автоматической скидкой 5%, если сумма выше 10000 руб.
+    // Печать чека с автоматической скидкой 5%
     public function printReceipt() {
         echo "<h3>Чек</h3>";
         foreach ($this->items as $item) {
