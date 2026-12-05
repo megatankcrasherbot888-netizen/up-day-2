@@ -1,9 +1,7 @@
 <?php
 header('Content-Type: text/html; charset=utf-8');
 
-// Трейт — готовый кусок кода с форматированием, который можно подмешать в любой класс через use
 trait Formatter {
-    // Флаг-переключатель: если true, текст переводится в ЗАГЛАВНЫЕ буквы
     public static $uppercase = false;
 
     public function format($text) {
@@ -15,17 +13,14 @@ trait Formatter {
     }
 }
 
-// Интерфейс гарантирует, что у любого канала уведомлений есть send() и getChannel()
 interface Notifiable {
     public function send($message);
     public function getChannel();
 }
 
-// Базовый абстрактный класс: подключает интерфейс, трейт и хранит общую логику логирования
 abstract class Notification implements Notifiable {
     use Formatter;
 
-    // protected — свойство видно внутри этого класса и во всех классах-потомках
     protected $recipient;
 
     public function __construct($recipient) {
@@ -72,7 +67,6 @@ class PushNotification extends Notification {
     }
 }
 
-// Универсальная рассылка: функции не важно, какой именно канал передан — главное, чтобы это был Notifiable
 function notifyAll(array $channels, $message) {
     foreach ($channels as $channel) {
         if ($channel instanceof Notifiable) {
